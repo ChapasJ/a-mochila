@@ -16,3 +16,56 @@
 
 /* Hechicero: matriz de roles y capturas. */
 .role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 24px}.role-card{border:1px solid #e8dfd8;background:#faf6f0;border-radius:12px;padding:14px}.role-card strong{display:block;color:#624460;font-size:15px;margin-bottom:5px}.role-card span{font-size:11px;color:#80727b}.role-card p{font-size:13px;line-height:1.55;margin:5px 0 0}@media(max-width:520px){.role-grid{grid-template-columns:1fr}}
+
+
+/* A Mochila v2.1 — correcciones de visualización en navegadores móviles.
+   dvh sigue la altura realmente visible cuando aparece/desaparece la barra del navegador. */
+.detail-dialog, .saved-dialog {
+  max-height: calc(100vh - 32px); /* respaldo para navegadores antiguos */
+  max-height: min(1000px, calc(100dvh - 32px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+.detail-dialog .close-dialog, .saved-dialog .close-dialog {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  flex-shrink: 0;
+  box-shadow: 0 2px 9px rgba(48,40,59,.12);
+}
+@media (max-width: 760px) {
+  .hero-layout {
+    padding-bottom: 104px; /* deja aire entre los contadores y la ola decorativa */
+  }
+  .hero-stats {
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .detail-dialog, .saved-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 28px);
+    max-height: calc(100dvh - 28px);
+    border-radius: 17px;
+  }
+  .detail-dialog .dialog-inner, .saved-dialog .dialog-inner {
+    padding-bottom: max(42px, env(safe-area-inset-bottom, 0px));
+  }
+  .detail-dialog .close-dialog, .saved-dialog .close-dialog {
+    top: 9px;
+    margin-right: 0;
+  }
+}
+@media (max-width: 520px) {
+  .hero-layout {padding-bottom: 112px;}
+  .hero-stats {gap: 9px 11px;}
+  .hero-stats strong {font-size: 19px;}
+  .detail-dialog, .saved-dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 24px);
+  }
+}
