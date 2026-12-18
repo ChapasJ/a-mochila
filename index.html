@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="A Mochila: 78 juegos, canciones y obradoiros para monitores de ocio y tiempo libre. Busca por edad, participantes, materiales o temática y prepara tu actividad.">
+  <title>A Mochila · Recursos para monitores</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/recursos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Ir al catálogo</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio" aria-label="A Mochila, volver al inicio">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><rect x="9" y="12" width="24" height="25" rx="8" fill="currentColor"/><path d="M16 13V9a5 5 0 0 1 10 0v4" stroke="#342645" stroke-width="3" stroke-linecap="round"/><rect x="14" y="23" width="14" height="9" rx="4.5" fill="#F7CDA8"/><path d="M11 16c-6 0-5 12-4 14M31 16c6 0 5 12 4 14" stroke="#342645" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+        <span>A Mochila<small>RECETARIO DE ACTIVIDADES</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal"><a href="#catalogo">Explorar</a><a href="#colecciones">Colecciones</a><a href="#sobre">El proyecto</a></nav>
+      <button class="header-saved" id="savedHeader" type="button" aria-label="Ver actividades guardadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4.5h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg><span>Mi mochila</span><span class="saved-counter" id="savedCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-star">✳</span> Un archivo para imaginar, jugar y crear</span>
+          <h1 id="hero-title">Buenas ideas<br>para <em>hacer cosas</em><br>juntos<span class="dot">.</span></h1>
+          <p>Juegos, canciones y obradoiros reunidos en un solo lugar. Encuentra la actividad adecuada para tu grupo y dedícate a lo importante: disfrutarla.</p>
+          <div class="hero-actions"><a class="button primary" href="#catalogo">Explorar actividades <span aria-hidden="true">↗</span></a><button type="button" class="button secondary" id="surpriseBtn">Sorpréndeme <span aria-hidden="true">✳</span></button></div>
+          <div class="hero-stats"><span><strong id="heroGameCount">52</strong> juegos</span><span class="stat-sep"></span><span><strong id="heroSongCount">17</strong> canciones</span><span class="stat-sep"></span><span><strong id="heroCraftCount">9</strong> obradoiros</span></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <span class="hero-scribble scribble-top">✦</span>
+          <div class="visual-paper orange-card"><span class="visual-label">ACTIVIDAD DEL DÍA</span><span class="visual-shape sun">✳</span><span class="visual-paper-title">Ideas que<br>se contagian</span><span class="visual-paper-sub">¡Que empiece el juego!</span></div>
+          <div class="visual-paper cream-card"><span class="card-dot-group">● ● ●</span><span class="mini-drawing">♬</span><span class="cream-caption">canta · juega · crea</span></div>
+          <div class="visual-tape tape-one"></div><div class="visual-tape tape-two"></div>
+          <span class="hero-scribble scribble-bottom">↗</span>
+        </div>
+      </div>
+      <div class="hero-bottom-wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="collections-section" id="colecciones" aria-labelledby="collections-title">
+      <div class="container">
+        <div class="section-header"><div><span class="overline">ATAJOS PARA EMPEZAR</span><h2 id="collections-title">¿Qué te apetece preparar?</h2></div><p>Una actividad puede tener muchos usos. Estas colecciones te ayudan a encontrar el punto de partida.</p></div>
+        <div class="collection-grid">
+          <button type="button" class="collection-card parachute" data-collection="Paracaídas"><span class="collection-symbol" aria-hidden="true">◒</span><span class="collection-meta">6 actividades</span><span class="collection-title">Con paracaídas</span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="collection-card autumn" data-collection="Otoño"><span class="collection-symbol" aria-hidden="true">✦</span><span class="collection-meta">3 obradoiros</span><span class="collection-title">Naturaleza y otoño</span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="collection-card halloween" data-collection="Halloween"><span class="collection-symbol" aria-hidden="true">✳</span><span class="collection-meta">2 obradoiros</span><span class="collection-title">Halloween creativo</span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="collection-card recycle" data-collection="Reciclaje creativo"><span class="collection-symbol" aria-hidden="true">♻</span><span class="collection-meta">2 obradoiros</span><span class="collection-title">Reciclaje creativo</span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="collection-card orient" data-collection="Orientación y exploración"><span class="collection-symbol" aria-hidden="true">⌖</span><span class="collection-meta">3 juegos</span><span class="collection-title">Orientación y exploración</span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-header catalog-head"><div><span class="overline">ABRE LA MOCHILA</span><h2 id="catalog-title">Encuentra tu próxima actividad</h2></div><p>Una biblioteca viva, con fichas que podrás consultar y guardar para organizar tus sesiones.</p></div>
+        <div class="catalog-layout">
+          <aside class="filters-panel" aria-label="Filtros del catálogo">
+            <div class="filter-panel-title"><h3>Filtrar por</h3><button type="button" id="resetFilters" class="subtle-button">Limpiar</button></div>
+            <label class="field-label" for="groupFilter">Participantes</label>
+            <select id="groupFilter"><option value="">Cualquier grupo</option><option value="10">10 personas</option><option value="15">15 personas</option><option value="20">20 personas</option><option value="25">25 personas</option><option value="30">30 personas</option><option value="35">35 personas</option><option value="40">40 personas</option></select>
+            <label class="field-label" for="ageFilter">Edad del grupo</label>
+            <select id="ageFilter"><option value="">Cualquier edad</option><option value="5">5 años</option><option value="7">7 años</option><option value="10">10 años</option><option value="13">13 años</option><option value="16">16 años o más</option></select>
+            <label class="field-label" for="timeFilter">Tiempo disponible</label>
+            <select id="timeFilter"><option value="">Cualquier duración</option><option value="5">Hasta 5 minutos</option><option value="10">Hasta 10 minutos</option><option value="20">Hasta 20 minutos</option><option value="40">Hasta 40 minutos</option></select>
+            <label class="field-label" for="materialFilter">Materiales</label>
+            <select id="materialFilter"><option value="">Cualquier material</option><option value="sin">Sin materiales</option><option value="papel">Papel y cartón</option><option value="paracaidas">Paracaídas</option><option value="pelota">Pelotas</option></select>
+            <div class="filters-tip"><span aria-hidden="true">✦</span> ¿No sabes cuál elegir? Prueba los filtros o pulsa «Sorpréndeme».</div>
+          </aside>
+          <div class="catalog-main">
+            <div class="search-shell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><label class="sr-only" for="searchInput">Buscar actividades</label><input id="searchInput" type="search" placeholder="Busca por nombre, material, temática…" autocomplete="off"><span class="search-shortcut" aria-hidden="true">/</span></div>
+            <div class="catalog-controls"><div class="category-tabs" role="group" aria-label="Tipo de actividad"><button type="button" class="tab active" data-type="todos" aria-pressed="true">Todos <span id="tabAll">77</span></button><button type="button" class="tab" data-type="juego" aria-pressed="false">Juegos <span id="tabGames">51</span></button><button type="button" class="tab" data-type="cancion" aria-pressed="false">Canciones <span id="tabSongs">17</span></button><button type="button" class="tab" data-type="obradoiro" aria-pressed="false">Obradoiros <span id="tabCrafts">9</span></button></div><button id="favoritesToggle" type="button" class="favorites-toggle" aria-pressed="false"><span aria-hidden="true">♡</span> Guardados</button></div>
+            <div class="results-line"><p id="resultsText" aria-live="polite">Cargando actividades…</p><div class="sort-wrap"><label for="sortFilter">Ordenar:</label><select id="sortFilter"><option value="recent">Últimos añadidos</option><option value="id">Por código</option><option value="az">A–Z</option><option value="young">Menor edad</option></select></div></div>
+            <div id="activeFilters" class="active-filters" aria-live="polite"></div>
+            <div class="resource-grid" id="resourceGrid"></div>
+            <div id="emptyState" class="empty-state" hidden><span class="empty-icon">✳</span><h3>No hay resultados con esos filtros</h3><p>Prueba a quitar alguna condición o buscar con otras palabras.</p><button class="button primary" type="button" id="emptyReset">Ver todas las actividades</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre"><div class="container about-layout"><div><span class="overline">UN PROYECTO EN CRECIMIENTO</span><h2>Una idea no se guarda.<br><em>Se comparte.</em></h2></div><div><p>Este archivo nace de las actividades practicadas durante un curso de monitor de ocio y tiempo libre. Reúne las reglas que se recuerdan, las canciones compartidas y las manualidades que hicimos, con fotografías originales de los obradoiros.</p><p>No todo está cerrado: algunos tiempos, edades y pasos de elaboración siguen por confirmar. Preferimos decirlo antes que inventar una instrucción. La mochila seguirá creciendo.</p><a href="#catalogo" class="text-link">Volver al catálogo <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><strong>✳ A Mochila</strong><span>Un nombre provisional para un proyecto que ya está en marcha.</span></div><span>Hecho para compartir juegos, canciones y creatividad. <span id="footerYear"></span></span></div></footer>
+
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle"><div class="dialog-inner"><button class="close-dialog" type="button" id="closeDialog" aria-label="Cerrar ficha">×</button><div id="detailContent"></div></div></dialog>
+  <dialog id="savedDialog" class="saved-dialog" aria-labelledby="savedTitle"><div class="dialog-inner"><button type="button" class="close-dialog" id="closeSaved" aria-label="Cerrar mochila">×</button><div class="saved-modal-header"><span class="overline">TU SELECCIÓN PERSONAL</span><h2 id="savedTitle">Mi mochila <span id="savedDialogCount">0</span></h2><p>Guarda ideas para una sesión. La selección queda almacenada solo en este navegador; no se envía a ningún servidor.</p></div><div id="savedList"></div><div class="saved-actions"><button type="button" class="button primary" id="exportSaved">Exportar selección ↗</button><button type="button" class="button secondary" id="clearSaved">Vaciar mochila</button></div></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
